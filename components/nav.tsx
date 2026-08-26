@@ -1,0 +1,132 @@
+'use client'
+
+import { useState } from 'react'
+import Link from 'next/link'
+import { Search, Heart, User, Menu, X, ShoppingBag } from 'lucide-react'
+import { useCart } from '@/components/cart-context'
+
+const categories = [
+  { label: 'Signature', href: '/category/women' },
+  { label: 'Classic', href: '/category/men' },
+  { label: 'Dress', href: '/category/bags' },
+  { label: 'Care', href: '/category/accessories' },
+  { label: 'About', href: '/about' },
+]
+
+export function Nav() {
+  const [open, setOpen] = useState(false)
+  const { count } = useCart()
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 md:h-20 md:px-10"
+      >
+        {/* Left: category menu (desktop) / hamburger (mobile) */}
+        <div className="flex flex-1 items-center">
+          <button
+            type="button"
+            className="md:hidden -ml-1 p-1 text-foreground"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? (
+              <X className="h-5 w-5" strokeWidth={1} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1} />
+            )}
+          </button>
+
+          <ul className="hidden items-center gap-8 md:flex">
+            {categories.map((c) => (
+              <li key={c.label}>
+                <Link
+                  href={c.href}
+                  className="text-[11px] uppercase tracking-[0.18em] text-foreground/80 transition-opacity duration-200 hover:opacity-50"
+                >
+                  {c.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Center: wordmark */}
+        <div className="flex flex-1 justify-center">
+          <Link
+            href="/"
+            aria-label="ELMOURE home"
+            className="group flex flex-col items-center justify-center text-foreground transition-opacity duration-200 hover:opacity-75"
+          >
+            <span className="font-serif text-2xl font-semibold tracking-[0.35em] pl-[0.35em] leading-tight md:text-[27px] md:font-bold">
+              ELMOURE
+            </span>
+            <div className="mt-1 flex w-full items-center justify-center gap-2 pl-[0.35em]">
+              <span className="h-[1.5px] flex-1 bg-foreground" />
+              <span className="h-1.5 w-1.5 rounded-full bg-foreground flex-none" />
+              <span className="h-[1.5px] flex-1 bg-foreground" />
+            </div>
+          </Link>
+        </div>
+
+        {/* Right: icons */}
+        <div className="flex flex-1 items-center justify-end gap-5 md:gap-6">
+          <button
+            type="button"
+            aria-label="Search"
+            className="text-foreground transition-opacity duration-200 hover:opacity-50"
+          >
+            <Search className="h-[18px] w-[18px]" strokeWidth={1} />
+          </button>
+          <button
+            type="button"
+            aria-label="Wishlist"
+            className="hidden text-foreground transition-opacity duration-200 hover:opacity-50 sm:block"
+          >
+            <Heart className="h-[18px] w-[18px]" strokeWidth={1} />
+          </button>
+          <Link
+            href="/account"
+            aria-label="Account"
+            className="hidden text-foreground transition-opacity duration-200 hover:opacity-50 sm:block"
+          >
+            <User className="h-[18px] w-[18px]" strokeWidth={1} />
+          </Link>
+          <Link
+            href="/cart"
+            aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}
+            className="relative text-foreground transition-opacity duration-200 hover:opacity-50"
+          >
+            <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1} />
+            {count > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center bg-foreground px-1 text-[9px] font-medium tabular-nums text-background">
+                {count}
+              </span>
+            )}
+          </Link>
+        </div>
+      </nav>
+
+      {/* Mobile drawer */}
+      {open && (
+        <div className="border-t border-border md:hidden">
+          <ul className="flex flex-col px-4 py-2">
+            {categories.map((c) => (
+              <li key={c.label} className="border-b border-border last:border-b-0">
+                <Link
+                  href={c.href}
+                  className="block py-4 text-[12px] uppercase tracking-[0.18em] text-foreground"
+                  onClick={() => setOpen(false)}
+                >
+                  {c.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  )
+}

@@ -1,0 +1,242 @@
+'use client'
+
+import { useState, type ReactNode } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Check } from 'lucide-react'
+import { useCart } from '@/components/cart-context'
+import { formatPrice } from '@/lib/products'
+
+function Field({
+  label,
+  id,
+  type = 'text',
+  autoComplete,
+  required = true,
+  className = '',
+}: {
+  label: string
+  id: string
+  type?: string
+  autoComplete?: string
+  required?: boolean
+  className?: string
+}) {
+  return (
+    <div className={className}>
+      <label
+        htmlFor={id}
+        className="mb-2 block text-[11px] uppercase tracking-[0.16em] text-muted-foreground"
+      >
+        {label}
+      </label>
+      <input
+        id={id}
+        name={id}
+        type={type}
+        required={required}
+        autoComplete={autoComplete}
+        className="h-12 w-full border border-border bg-transparent px-3 text-sm text-foreground transition-colors focus:border-foreground focus:outline-none"
+      />
+    </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <fieldset className="border-t border-border pt-8">
+      <legend className="mb-6 font-serif text-xl font-normal text-foreground">
+        {title}
+      </legend>
+      {children}
+    </fieldset>
+  )
+}
+
+export function CheckoutView() {
+  const { items, subtotal, clear } = useCart()
+  const [done, setDone] = useState(false)
+
+  if (done) {
+    return (
+      <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-28 text-center md:px-10">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-foreground">
+          <Check className="h-6 w-6 text-foreground" strokeWidth={1} />
+        </span>
+        <h1 className="mt-8 font-serif text-3xl font-normal text-foreground md:text-4xl">
+          Thank You
+        </h1>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Your order has been received. A confirmation has been sent to your
+          email, and our atelier is preparing your pieces for dispatch.
+        </p>
+        <Link
+          href="/"
+          className="mt-8 inline-flex h-12 items-center justify-center border border-foreground px-10 text-[12px] uppercase tracking-[0.2em] text-foreground transition-colors duration-200 hover:bg-foreground hover:text-background"
+        >
+          Return Home
+        </Link>
+      </div>
+    )
+  }
+
+  if (items.length === 0) {
+    return (
+      <div className="mx-auto flex max-w-[1600px] flex-col items-center px-4 py-28 text-center md:px-10">
+        <h1 className="font-serif text-3xl font-normal text-foreground md:text-4xl">
+          Checkout
+        </h1>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Your bag is empty — there is nothing to check out.
+        </p>
+        <Link
+          href="/category/women"
+          className="mt-8 inline-flex h-12 items-center justify-center border border-foreground px-10 text-[12px] uppercase tracking-[0.2em] text-foreground transition-colors duration-200 hover:bg-foreground hover:text-background"
+        >
+          Continue Shopping
+        </Link>
+      </div>
+    )
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    clear()
+    setDone(true)
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
+  }
+
+  return (
+    <div className="mx-auto max-w-[1600px] px-4 py-10 md:px-10 md:py-14">
+      <h1 className="font-serif text-3xl font-normal text-foreground md:text-4xl">
+        Checkout
+      </h1>
+
+      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_400px] lg:gap-16">
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-10">
+          <Section title="Contact">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field
+                label="Email"
+                id="email"
+                type="email"
+                autoComplete="email"
+                className="sm:col-span-2"
+              />
+              <Field
+                label="Phone"
+                id="phone"
+                type="tel"
+                autoComplete="tel"
+                className="sm:col-span-2"
+              />
+            </div>
+          </Section>
+
+          <Section title="Shipping Address">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="First Name" id="first-name" autoComplete="given-name" />
+              <Field label="Last Name" id="last-name" autoComplete="family-name" />
+              <Field
+                label="Address"
+                id="address"
+                autoComplete="address-line1"
+                className="sm:col-span-2"
+              />
+              <Field label="City" id="city" autoComplete="address-level2" />
+              <Field
+                label="Postal Code"
+                id="postal-code"
+                autoComplete="postal-code"
+              />
+              <Field
+                label="Country"
+                id="country"
+                autoComplete="country-name"
+                className="sm:col-span-2"
+              />
+            </div>
+          </Section>
+
+          <Section title="Payment">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field
+                label="Card Number"
+                id="card"
+                autoComplete="cc-number"
+                className="sm:col-span-2"
+              />
+              <Field label="Expiry (MM/YY)" id="expiry" autoComplete="cc-exp" />
+              <Field label="CVC" id="cvc" autoComplete="cc-csc" />
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+              This is a demonstration checkout. No payment will be processed and
+              no card details are stored.
+            </p>
+          </Section>
+
+          <button
+            type="submit"
+            className="flex h-12 items-center justify-center bg-foreground text-[12px] uppercase tracking-[0.2em] text-background transition-opacity duration-200 hover:opacity-85"
+          >
+            Place Order — {formatPrice(subtotal)}
+          </button>
+        </form>
+
+        {/* Summary */}
+        <aside className="lg:sticky lg:top-28 lg:h-fit">
+          <div className="border border-border p-6 md:p-8">
+            <h2 className="text-[12px] uppercase tracking-[0.2em] text-foreground">
+              Order Summary
+            </h2>
+            <ul className="mt-6 flex flex-col gap-5">
+              {items.map((item) => (
+                <li key={`${item.slug}-${item.size}`} className="flex gap-4">
+                  <div className="relative aspect-[3/4] w-16 flex-none overflow-hidden bg-secondary">
+                    <Image
+                      src={item.image || '/placeholder.svg'}
+                      alt={item.name}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col">
+                    <span className="text-[13px] text-foreground">
+                      {item.name}
+                    </span>
+                    <span className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                      Size {item.size} · Qty {item.quantity}
+                    </span>
+                    <span className="mt-auto text-[13px] tabular-nums text-foreground">
+                      {formatPrice(item.price * item.quantity)}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <dl className="mt-6 flex flex-col gap-3 border-t border-border pt-6 text-sm">
+              <div className="flex justify-between">
+                <dt className="text-muted-foreground">Subtotal</dt>
+                <dd className="tabular-nums text-foreground">
+                  {formatPrice(subtotal)}
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-muted-foreground">Shipping</dt>
+                <dd className="text-foreground">Complimentary</dd>
+              </div>
+              <div className="mt-3 flex justify-between border-t border-border pt-4 text-base">
+                <dt className="text-foreground">Total</dt>
+                <dd className="tabular-nums text-foreground">
+                  {formatPrice(subtotal)}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  )
+}
