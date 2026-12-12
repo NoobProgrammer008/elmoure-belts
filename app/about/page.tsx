@@ -118,7 +118,7 @@ export default function AboutPage() {
             Discover the Collection
           </h2>
           <Link
-            href="/category/women"
+            href="/category/signature"
             className="mt-8 inline-flex h-12 items-center justify-center border border-foreground px-10 text-[12px] uppercase tracking-[0.2em] text-foreground transition-colors duration-200 hover:bg-foreground hover:text-background"
           >
             Shop Now

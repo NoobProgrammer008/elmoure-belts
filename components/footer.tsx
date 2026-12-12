@@ -4,7 +4,7 @@ import { NewsletterForm } from '@/components/newsletter-form'
 const columns = [
   {
     title: 'Shop',
-    links: [['Signature Belts', '/category/women'], ['Classic Belts', '/category/men'], ['Dress Belts', '/category/bags'], ['Leather Care', '/category/accessories']],
+    links: [['Signature Belts', '/category/signature'], ['Classic Belts', '/category/classic'], ['Dress Belts', '/category/dress'], ['Leather Care', '/category/care']],
   },
   {
     title: 'Client Care',

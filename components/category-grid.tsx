@@ -2,10 +2,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 const categories = [
-  { name: 'Signature Belts', image: '/images/product-1.png', href: '/category/women' },
-  { name: 'Classic Belts', image: '/images/product-2.png', href: '/category/men' },
-  { name: 'Dress Belts', image: '/images/product-3.png', href: '/category/bags' },
-  { name: 'Leather Care', image: '/images/product-5.png', href: '/category/accessories' },
+  { name: 'Signature Belts', image: '/images/product-1.png', href: '/category/signature' },
+  { name: 'Classic Belts', image: '/images/product-2.png', href: '/category/classic' },
+  { name: 'Dress Belts', image: '/images/product-3.png', href: '/category/dress' },
+  { name: 'Leather Care', image: '/images/product-5.png', href: '/category/care' },
 ]
 
 export function CategoryGrid() {

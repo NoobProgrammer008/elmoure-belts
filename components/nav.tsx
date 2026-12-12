@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Search, Heart, User, Menu, X, ShoppingBag, Snowflake } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
 import { useCurrency } from '@/components/currency-context'
@@ -9,15 +10,16 @@ import { SUPPORTED_CURRENCIES, type CurrencyCode } from '@/lib/currency'
 import { isWinterChristmas } from '@/lib/theme-config'
 
 const categories = [
-  { label: 'Signature', href: '/category/women' },
-  { label: 'Classic', href: '/category/men' },
-  { label: 'Dress', href: '/category/bags' },
-  { label: 'Care', href: '/category/accessories' },
+  { label: 'Signature', href: '/category/signature' },
+  { label: 'Classic', href: '/category/classic' },
+  { label: 'Dress', href: '/category/dress' },
+  { label: 'Care', href: '/category/care' },
   { label: 'About', href: '/about' },
 ]
 
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
   const { count } = useCart()
   const { currency, setCurrency } = useCurrency()
 
@@ -44,16 +46,24 @@ export function Nav() {
           </button>
 
           <ul className="hidden items-center gap-8 md:flex">
-            {categories.map((c) => (
-              <li key={c.label}>
-                <Link
-                  href={c.href}
-                  className="text-[11px] uppercase tracking-[0.18em] text-foreground/80 transition-opacity duration-200 hover:opacity-50"
-                >
-                  {c.label}
-                </Link>
-              </li>
-            ))}
+            {categories.map((c) => {
+              const isActive = pathname === c.href
+              return (
+                <li key={c.label}>
+                  <Link
+                    href={c.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`pb-1 text-[11px] uppercase tracking-[0.18em] transition-all duration-200 active:opacity-40 ${
+                      isActive
+                        ? 'border-b-[1.5px] border-foreground font-semibold text-foreground'
+                        : 'text-foreground/60 hover:text-foreground'
+                    }`}
+                  >
+                    {c.label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </div>
 
@@ -153,17 +163,23 @@ export function Nav() {
       {open && (
         <div className="border-t border-border md:hidden">
           <ul className="flex flex-col px-4 py-2">
-            {categories.map((c) => (
-              <li key={c.label} className="border-b border-border last:border-b-0">
-                <Link
-                  href={c.href}
-                  className="block py-4 text-[12px] uppercase tracking-[0.18em] text-foreground"
-                  onClick={() => setOpen(false)}
-                >
-                  {c.label}
-                </Link>
-              </li>
-            ))}
+            {categories.map((c) => {
+              const isActive = pathname === c.href
+              return (
+                <li key={c.label} className="border-b border-border last:border-b-0">
+                  <Link
+                    href={c.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`block py-4 text-[12px] uppercase tracking-[0.18em] transition-opacity active:opacity-40 ${
+                      isActive ? 'font-semibold text-foreground' : 'text-foreground/70'
+                    }`}
+                    onClick={() => setOpen(false)}
+                  >
+                    {c.label}
+                  </Link>
+                </li>
+              )
+            })}
             <li className="flex items-center justify-between py-4">
               <span className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
                 Currency

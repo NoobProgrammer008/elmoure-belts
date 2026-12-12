@@ -20,7 +20,7 @@ export function CartView() {
           Your shopping bag is currently empty.
         </p>
         <Link
-          href="/category/women"
+          href="/category/signature"
           className="mt-8 inline-flex h-12 items-center justify-center border border-foreground px-10 text-[12px] uppercase tracking-[0.2em] text-foreground transition-colors duration-200 hover:bg-foreground hover:text-background"
         >
           Continue Shopping
@@ -148,7 +148,7 @@ export function CartView() {
               Proceed to Checkout
             </Link>
             <Link
-              href="/category/women"
+              href="/category/signature"
               className="mt-3 flex h-12 items-center justify-center text-[12px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
             >
               Continue Shopping

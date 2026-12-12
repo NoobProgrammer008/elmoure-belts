@@ -101,7 +101,7 @@ export function CheckoutView() {
           Your bag is empty — there is nothing to check out.
         </p>
         <Link
-          href="/category/women"
+          href="/category/signature"
           className="mt-8 inline-flex h-12 items-center justify-center border border-foreground px-10 text-[12px] uppercase tracking-[0.2em] text-foreground transition-colors duration-200 hover:bg-foreground hover:text-background"
         >
           Continue Shopping

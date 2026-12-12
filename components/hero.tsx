@@ -24,7 +24,7 @@ export function Hero() {
               The Art of the Belt
             </h1>
             <Link
-              href="/category/women"
+              href="/category/signature"
               className="mt-8 inline-block border border-white px-10 py-3.5 text-[11px] uppercase tracking-[0.22em] text-white transition-colors duration-300 hover:bg-white hover:text-foreground"
             >
               Discover
