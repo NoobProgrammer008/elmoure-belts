@@ -1,19 +1,31 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="180" height="180" fill="#111111" />
   <rect x="10" y="10" width="160" height="160" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" />
-  <text
-    x="92"
-    y="108"
-    text-anchor="middle"
-    fill="#FFFFFF"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="76"
-    font-weight="500"
-    letter-spacing="6"
-  >
-    EL
-  </text>
-  <line x1="38" y1="134" x2="76" y2="134" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85" />
-  <circle cx="90" cy="134" r="3.5" fill="#FFFFFF" />
-  <line x1="104" y1="134" x2="142" y2="134" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85" />
+
+  <!-- Interlocking E (left, slightly higher) -->
+  <!-- E vertical stem -->
+  <path d="M52 38 V110" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="square" />
+  <!-- E top arm + serif -->
+  <path d="M44 38 H100 V46" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter" />
+  <!-- E bottom arm + serif -->
+  <path d="M44 110 H96 V102" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter" />
+  <!-- E middle arm -->
+  <path d="M52 74 H90" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square" />
+  <path d="M90 68 V80" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="square" />
+
+  <!-- Knockout gap where L vertical stem weaves over E middle & bottom -->
+  <line x1="82" y1="67" x2="82" y2="81" stroke="#111111" stroke-width="11" />
+  <line x1="82" y1="103" x2="82" y2="117" stroke="#111111" stroke-width="11" />
+
+  <!-- Interlocking L (right, slightly lower, woven through E) -->
+  <!-- L top serif + vertical stem -->
+  <path d="M74 52 H90" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="square" />
+  <path d="M82 52 V122" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="square" />
+  <!-- L bottom arm + serif -->
+  <path d="M74 122 H134 V112" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter" />
+
+  <!-- Signature ELMOURE divider -->
+  <line x1="38" y1="144" x2="76" y2="144" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85" />
+  <circle cx="90" cy="144" r="3.5" fill="#FFFFFF" />
+  <line x1="104" y1="144" x2="142" y2="144" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85" />
 </svg>
