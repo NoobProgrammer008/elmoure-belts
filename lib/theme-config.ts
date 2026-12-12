@@ -8,8 +8,8 @@
 export type SeasonalTheme = 'default' | 'winter-christmas'
 
 export const SEASONAL_THEME: SeasonalTheme =
-  process.env.NEXT_PUBLIC_SEASONAL_THEME === 'default'
-    ? 'default'
-    : 'winter-christmas'
+  process.env.NEXT_PUBLIC_SEASONAL_THEME === 'winter-christmas'
+    ? 'winter-christmas'
+    : 'default'
 
 export const isWinterChristmas = SEASONAL_THEME === 'winter-christmas'
