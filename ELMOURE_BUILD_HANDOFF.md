@@ -43,7 +43,11 @@
 - `app/category/[slug]/page.tsx` & `app/product/[slug]/page.tsx`: Wired to `repositories/product.repository.ts`.
 - `app/admin/page.tsx` + `components/admin-dashboard.tsx` + `lib/admin-auth.ts`: Protected internal operations console.
 - `app/privacy/page.tsx`, `app/terms/page.tsx`, `app/cookies/page.tsx`: Legal pages linked from `components/footer.tsx`.
-- `lib/theme-config.ts` + `components/winter-christmas-overlay.tsx`: Revertable seasonal Winter/Christmas theme (`SEASONAL_THEME = 'winter-christmas' | 'default'` or `NEXT_PUBLIC_SEASONAL_THEME=default`).
+- `lib/currency.ts` + `components/currency-context.tsx` + `components/price.tsx`: Multi-currency system defaulting to **PKR (`Rs`)** with live switcher (`PKR`, `USD`, `EUR`, `GBP`, `AED`) in `components/nav.tsx`.
+- `components/wishlist-context.tsx` + `components/wishlist-view.tsx` + `app/wishlist/page.tsx`: Persistent wishlist (`elmoure-wishlist` in `localStorage`) + heart toggle on `ProductCard` & `ProductDetail` + instant Search overlay in `components/nav.tsx`.
+- `public/icon.svg` + `app/icon.tsx` + `app/apple-icon.tsx`: Interlocking `EL` luxury monogram favicon (SVG + 96px/180px PNG).
+- `app/sitemap.ts` + `app/robots.ts`: Dynamic SEO sitemap and robots rules for Google Search Console.
+- `lib/theme-config.ts` + `components/winter-christmas-overlay.tsx`: Revertable seasonal Winter/Christmas theme (`SEASONAL_THEME = 'winter-christmas' | 'default'`).
 
 ---
 
@@ -74,5 +78,33 @@ See `.env.example` for the full list:
 If continuing in a new session or model, pick up from here:
 1. **Shipping Courier Adapters (`integrations/shipping/`):** Implement Trax / PostEx (Pakistan domestic) and DHL Express (international) booking & tracking webhooks.
 2. **Customer Auth (`/account`):** Implement magic-link or passwordless login so customers can view past orders (`app/account/page.tsx`).
-3. **Multi-Currency Display:** Auto-detect `x-vercel-ip-country` to toggle PKR vs USD/EUR/GBP display while keeping server-side settlement exact.
+3. **Auto Geo-Currency Detection:** Auto-detect `x-vercel-ip-country` to set initial currency on first visit while keeping PKR as fallback.
 4. **WhatsApp COD OTP Verification:** Add OTP verification before dispatching COD orders in Pakistan to reduce RTO.
+
+---
+
+## 5. SEASONAL THEME & JANUARY REVERSAL GUIDE (IMPORTANT)
+
+The Winter & Christmas animated theme (falling snowflakes + festive logo accent) is active on `main` for December.
+
+### GitHub Branches Maintained:
+- **`main`**: Current production branch (currently running Winter & Christmas theme).
+- **`theme/winter-christmas`**: Snapshot branch with Winter & Christmas theme enabled.
+- **`theme/original`**: Clean original theme branch (`SEASONAL_THEME = 'default'`, no snowflakes/holiday accent) with all latest features (PKR currency, Search, Wishlist, EL monogram, SEO, COD, Admin).
+
+### How to Revert in January (Choose Any Method):
+
+#### Method 1: Instant Vercel Toggle (Zero Code Changes)
+1. Go to **Vercel Dashboard $\rightarrow$ `elmoure-belts` $\rightarrow$ Settings $\rightarrow$ Environment Variables**.
+2. Add: `NEXT_PUBLIC_SEASONAL_THEME` = `default`
+3. Click **Redeploy**.
+
+#### Method 2: Merge `theme/original` Branch into `main`
+```bash
+git checkout main
+git merge origin/theme/original
+git push origin main
+```
+
+#### Method 3: 1-Word Code Edit
+In `lib/theme-config.ts`, change the fallback from `'winter-christmas'` to `'default'` and push to `main`.
