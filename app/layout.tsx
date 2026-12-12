@@ -6,9 +6,21 @@ import { WinterChristmasOverlay } from '@/components/winter-christmas-overlay'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.elmoure.com',
+  ),
   title: 'ELMOURE — Handcrafted Leather Belts',
   description:
     'Handcrafted leather belts made in Europe from full-grain and vegetable-tanned leather. Discover the ELMOURE collection.',
+  openGraph: {
+    title: 'ELMOURE — Handcrafted Leather Belts',
+    description:
+      'Handcrafted leather belts made from full-grain and vegetable-tanned leather. Discover the ELMOURE collection.',
+    url: 'https://www.elmoure.com',
+    siteName: 'ELMOURE',
+    images: [{ url: '/images/hero.png', width: 1200, height: 630, alt: 'ELMOURE Handcrafted Leather Belts' }],
+    type: 'website',
+  },
   icons: {
     icon: [
       {
