@@ -5,10 +5,36 @@ import { Check } from 'lucide-react'
 
 export function ContactForm() {
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSent(true)
+    setSubmitting(true)
+    setError(null)
+    const formData = new FormData(e.currentTarget)
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: String(formData.get('name') || ''),
+          email: String(formData.get('email') || ''),
+          subject: String(formData.get('subject') || ''),
+          message: String(formData.get('message') || ''),
+        }),
+      })
+      if (!res.ok) {
+        const data = (await res.json()) as { error?: string }
+        throw new Error(data.error || 'Unable to send message.')
+      }
+      setSent(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to send message.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (sent) {
@@ -92,11 +118,15 @@ export function ContactForm() {
           className="w-full resize-none border border-border bg-transparent p-3 text-sm leading-relaxed text-foreground transition-colors focus:border-foreground focus:outline-none"
         />
       </div>
+      {error && (
+        <p className="text-xs text-destructive">{error}</p>
+      )}
       <button
         type="submit"
-        className="mt-2 flex h-12 items-center justify-center bg-foreground px-10 text-[12px] uppercase tracking-[0.2em] text-background transition-opacity duration-200 hover:opacity-85 sm:self-start"
+        disabled={submitting}
+        className="mt-2 flex h-12 items-center justify-center bg-foreground px-10 text-[12px] uppercase tracking-[0.2em] text-background transition-opacity duration-200 hover:opacity-85 disabled:opacity-50 sm:self-start"
       >
-        Send Message
+        {submitting ? 'Sending...' : 'Send Message'}
       </button>
     </form>
   )

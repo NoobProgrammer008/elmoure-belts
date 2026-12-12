@@ -56,6 +56,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export function CheckoutView() {
   const { items, subtotal, clear } = useCart()
   const [done, setDone] = useState(false)
+  const [orderNumber, setOrderNumber] = useState<string | null>(null)
+  const [gateway, setGateway] = useState<'cod' | 'safepay' | 'stripe'>('cod')
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   if (done) {
     return (
@@ -66,6 +70,11 @@ export function CheckoutView() {
         <h1 className="mt-8 font-serif text-3xl font-normal text-foreground md:text-4xl">
           Thank You
         </h1>
+        {orderNumber && (
+          <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-foreground">
+            Order {orderNumber}
+          </p>
+        )}
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Your order has been received. A confirmation has been sent to your
           email, and our atelier is preparing your pieces for dispatch.
@@ -99,11 +108,57 @@ export function CheckoutView() {
     )
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    clear()
-    setDone(true)
-    if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
+    setSubmitting(true)
+    setError(null)
+    const formData = new FormData(e.currentTarget)
+
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: String(formData.get('email') || ''),
+          phone: String(formData.get('phone') || ''),
+          firstName: String(formData.get('first-name') || ''),
+          lastName: String(formData.get('last-name') || ''),
+          address: String(formData.get('address') || ''),
+          city: String(formData.get('city') || ''),
+          postalCode: String(formData.get('postal-code') || ''),
+          country: String(formData.get('country') || ''),
+          gateway,
+          items: items.map((i) => ({
+            slug: i.slug,
+            size: i.size,
+            quantity: i.quantity,
+          })),
+        }),
+      })
+
+      const data = (await res.json()) as {
+        orderNumber?: string
+        redirectUrl?: string
+        error?: string
+      }
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Unable to place order.')
+      }
+
+      clear()
+      if (data.redirectUrl) {
+        window.location.href = data.redirectUrl
+        return
+      }
+      setOrderNumber(data.orderNumber || null)
+      setDone(true)
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to place order.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -160,27 +215,46 @@ export function CheckoutView() {
           </Section>
 
           <Section title="Payment">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field
-                label="Card Number"
-                id="card"
-                autoComplete="cc-number"
-                className="sm:col-span-2"
-              />
-              <Field label="Expiry (MM/YY)" id="expiry" autoComplete="cc-exp" />
-              <Field label="CVC" id="cvc" autoComplete="cc-csc" />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {[
+                { id: 'cod' as const, label: 'Cash on Delivery' },
+                { id: 'safepay' as const, label: 'Safepay (Pakistan)' },
+                { id: 'stripe' as const, label: 'Card / Apple Pay' },
+              ].map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setGateway(option.id)}
+                  aria-pressed={gateway === option.id}
+                  className={`flex h-12 items-center justify-center border px-4 text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                    gateway === option.id
+                      ? 'border-foreground bg-foreground text-background'
+                      : 'border-border text-foreground hover:border-foreground'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
             </div>
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-              This is a demonstration checkout. No payment will be processed and
-              no card details are stored.
+              {gateway === 'cod'
+                ? 'Pay in cash upon delivery. Our client care team may confirm your order via SMS or WhatsApp.'
+                : 'Online payments are processed securely via our PCI-compliant payment partner. No card details are stored by ELMOURE.'}
             </p>
           </Section>
 
+          {error && (
+            <p className="text-xs text-destructive">{error}</p>
+          )}
+
           <button
             type="submit"
-            className="flex h-12 items-center justify-center bg-foreground text-[12px] uppercase tracking-[0.2em] text-background transition-opacity duration-200 hover:opacity-85"
+            disabled={submitting}
+            className="flex h-12 items-center justify-center bg-foreground text-[12px] uppercase tracking-[0.2em] text-background transition-opacity duration-200 hover:opacity-85 disabled:opacity-50"
           >
-            Place Order — {formatPrice(subtotal)}
+            {submitting
+              ? 'Processing...'
+              : `Place Order — ${formatPrice(subtotal)}`}
           </button>
         </form>
 

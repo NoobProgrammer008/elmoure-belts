@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { NewsletterForm } from '@/components/newsletter-form'
 
 const columns = [
   {
@@ -28,24 +29,7 @@ export function Footer() {
             Receive private previews of new collections and considered stories
             from the atelier.
           </p>
-          <form className="mx-auto mt-8 flex max-w-md items-center border-b border-foreground/40 focus-within:border-foreground">
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              required
-              placeholder="Email address"
-              className="w-full bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="whitespace-nowrap py-3 text-[11px] uppercase tracking-[0.2em] text-foreground transition-opacity duration-200 hover:opacity-50"
-            >
-              Subscribe
-            </button>
-          </form>
+          <NewsletterForm />
         </div>
       </div>
 
