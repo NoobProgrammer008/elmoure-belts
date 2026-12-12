@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Search, Heart, User, Menu, X, ShoppingBag } from 'lucide-react'
+import { Search, Heart, User, Menu, X, ShoppingBag, Snowflake } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
+import { isWinterChristmas } from '@/lib/theme-config'
 
 const categories = [
   { label: 'Signature', href: '/category/women' },
@@ -58,15 +59,36 @@ export function Nav() {
           <Link
             href="/"
             aria-label="ELMOURE home"
-            className="group flex flex-col items-center justify-center text-foreground transition-opacity duration-200 hover:opacity-75"
+            className="group relative flex flex-col items-center justify-center text-foreground transition-opacity duration-200 hover:opacity-75"
           >
-            <span className="font-serif text-2xl font-semibold tracking-[0.35em] pl-[0.35em] leading-tight md:text-[27px] md:font-bold">
+            <span className="relative font-serif text-2xl font-semibold tracking-[0.35em] pl-[0.35em] leading-tight md:text-[27px] md:font-bold">
               ELMOURE
+              {isWinterChristmas && (
+                <Snowflake
+                  aria-hidden="true"
+                  className="elmoure-festive-twinkle absolute -right-4 -top-1.5 h-3.5 w-3.5 text-[#991b1b]"
+                  strokeWidth={1.5}
+                />
+              )}
             </span>
             <div className="mt-1 flex w-full items-center justify-center gap-2 pl-[0.35em]">
-              <span className="h-[1.5px] flex-1 bg-foreground" />
-              <span className="h-1.5 w-1.5 rounded-full bg-foreground flex-none" />
-              <span className="h-[1.5px] flex-1 bg-foreground" />
+              <span
+                className={`h-[1.5px] flex-1 ${
+                  isWinterChristmas ? 'bg-[#14532d]/70' : 'bg-foreground'
+                }`}
+              />
+              <span
+                className={`h-1.5 w-1.5 rounded-full flex-none ${
+                  isWinterChristmas
+                    ? 'bg-[#991b1b] animate-pulse'
+                    : 'bg-foreground'
+                }`}
+              />
+              <span
+                className={`h-[1.5px] flex-1 ${
+                  isWinterChristmas ? 'bg-[#14532d]/70' : 'bg-foreground'
+                }`}
+              />
             </div>
           </Link>
         </div>

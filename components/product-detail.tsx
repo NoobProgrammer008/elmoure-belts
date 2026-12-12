@@ -208,8 +208,8 @@ export function ProductDetail({
                 </div>
               </dl>
               <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-                Complimentary shipping and returns. Delivered in signature
-                ELMOURE packaging.
+                Complimentary shipping and returns. Cash on Delivery available.
+                Delivered in signature ELMOURE packaging.
               </p>
             </div>
           </div>

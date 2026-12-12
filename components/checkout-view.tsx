@@ -72,12 +72,13 @@ export function CheckoutView() {
         </h1>
         {orderNumber && (
           <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-foreground">
-            Order {orderNumber}
+            Order {orderNumber} · {gateway === 'cod' ? 'Cash on Delivery' : gateway.toUpperCase()}
           </p>
         )}
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          Your order has been received. A confirmation has been sent to your
-          email, and our atelier is preparing your pieces for dispatch.
+          {gateway === 'cod'
+            ? 'Your Cash on Delivery order has been received. Please have the exact amount ready upon delivery. A confirmation has been sent to your email.'
+            : 'Your order has been received. A confirmation has been sent to your email, and our atelier is preparing your pieces for dispatch.'}
         </p>
         <Link
           href="/"

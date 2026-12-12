@@ -42,6 +42,8 @@
 - `components/newsletter-form.tsx` + `components/footer.tsx`: Wired to `POST /api/newsletter`.
 - `app/category/[slug]/page.tsx` & `app/product/[slug]/page.tsx`: Wired to `repositories/product.repository.ts`.
 - `app/admin/page.tsx` + `components/admin-dashboard.tsx` + `lib/admin-auth.ts`: Protected internal operations console.
+- `app/privacy/page.tsx`, `app/terms/page.tsx`, `app/cookies/page.tsx`: Legal pages linked from `components/footer.tsx`.
+- `lib/theme-config.ts` + `components/winter-christmas-overlay.tsx`: Revertable seasonal Winter/Christmas theme (`SEASONAL_THEME = 'winter-christmas' | 'default'` or `NEXT_PUBLIC_SEASONAL_THEME=default`).
 
 ---
 

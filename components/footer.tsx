@@ -84,14 +84,18 @@ export function Footer() {
             © 2026 ELMOURE. All rights reserved.
           </p>
           <ul className="flex items-center gap-6">
-            {['Privacy', 'Terms', 'Cookies'].map((l) => (
-              <li key={l}>
-                <a
-                  href="#"
+            {[
+              ['Privacy', '/privacy'],
+              ['Terms', '/terms'],
+              ['Cookies', '/cookies'],
+            ].map(([label, href]) => (
+              <li key={label}>
+                <Link
+                  href={href}
                   className="text-[11px] tracking-wide text-muted-foreground transition-colors duration-200 hover:text-foreground"
                 >
-                  {l}
-                </a>
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>

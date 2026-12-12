@@ -93,3 +93,36 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes elmoure-snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(14px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(108vh) translateX(-10px) rotate(360deg);
+  }
+}
+
+@keyframes elmoure-festive-twinkle {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(25deg);
+  }
+}
+
+.elmoure-snowflake {
+  animation-name: elmoure-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.elmoure-festive-twinkle {
+  animation: elmoure-festive-twinkle 3.5s ease-in-out infinite;
+}
