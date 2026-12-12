@@ -261,7 +261,7 @@ export function Nav() {
       {/* Search overlay */}
       {searchOpen && (
         <div className="border-t border-border bg-background">
-          <div className="mx-auto max-w-[1600px] px-4 py-8 md:px-10">
+          <div className="mx-auto max-w-[1600px] px-4 py-4 md:px-10">
             <div className="flex items-center border-b border-foreground/40 focus-within:border-foreground">
               <Search className="mr-3 h-4 w-4 text-muted-foreground" strokeWidth={1} />
               <input
@@ -270,7 +270,7 @@ export function Nav() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search belts, leather, colour..."
-                className="w-full bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                className="w-full bg-transparent py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
               {query && (
                 <button
@@ -283,48 +283,48 @@ export function Nav() {
               )}
             </div>
 
-            <div className="mt-8">
-              <p className="mb-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            <div className="mt-4">
+              <p className="mb-2.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 {query.trim()
                   ? `${searchResults.length} Result${searchResults.length === 1 ? '' : 's'}`
                   : 'Featured Pieces'}
               </p>
 
               {searchResults.length === 0 ? (
-                <p className="py-6 text-sm text-muted-foreground">
+                <p className="py-2 text-xs text-muted-foreground">
                   No pieces found matching &ldquo;{query}&rdquo;.
                 </p>
               ) : (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-6">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                   {searchResults.map((p) => (
                     <Link
                       key={p.slug}
                       href={`/product/${p.slug}`}
                       onClick={() => setSearchOpen(false)}
-                      className="group block"
+                      className="group flex items-center gap-3 border border-border p-2 transition-colors hover:border-foreground"
                     >
-                      <div className="relative aspect-[3/4] w-full overflow-hidden bg-secondary">
+                      <div className="relative h-14 w-11 flex-none overflow-hidden bg-secondary">
                         <Image
                           src={p.image || '/placeholder.svg'}
                           alt={p.name}
                           fill
-                          sizes="(max-width: 640px) 50vw, 25vw"
-                          className={`object-cover transition-transform duration-500 ${
-                            p.image === '/images/product-3.png'
-                              ? 'scale-[1.18] group-hover:scale-[1.24]'
-                              : 'group-hover:scale-105'
+                          sizes="44px"
+                          className={`object-cover ${
+                            p.image === '/images/product-3.png' ? 'scale-[1.18]' : ''
                           }`}
                         />
                       </div>
-                      <div className="mt-3 flex items-baseline justify-between gap-2">
-                        <span className="text-[13px] text-foreground">{p.name}</span>
-                        <span className="text-[12px] tabular-nums text-muted-foreground">
-                          <Price amount={p.price} />
-                        </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[13px] text-foreground">
+                          {p.name}
+                        </p>
+                        <p className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                          {p.color}
+                        </p>
                       </div>
-                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                        {p.color}
-                      </p>
+                      <span className="text-[12px] tabular-nums text-foreground">
+                        <Price amount={p.price} />
+                      </span>
                     </Link>
                   ))}
                 </div>
