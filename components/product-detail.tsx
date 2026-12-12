@@ -3,8 +3,9 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Minus, Plus, Check } from 'lucide-react'
+import { Minus, Plus, Check, Heart } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
+import { useWishlist } from '@/components/wishlist-context'
 import { Price } from '@/components/price'
 import { ProductCard } from '@/components/product-card'
 import { categoryMeta, type Product } from '@/lib/products'
@@ -17,6 +18,8 @@ export function ProductDetail({
   related: Product[]
 }) {
   const { addItem } = useCart()
+  const { has, toggle } = useWishlist()
+  const saved = has(product.slug)
   const isOneSize = product.sizes.length === 1
   const [size, setSize] = useState<string | null>(
     isOneSize ? product.sizes[0] : null,
@@ -184,6 +187,19 @@ export function ProductDetail({
                 ) : (
                   'Add to Bag'
                 )}
+              </button>
+              <button
+                type="button"
+                onClick={() => toggle(product.slug)}
+                aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
+                aria-pressed={saved}
+                className="flex h-12 w-full items-center justify-center border border-border text-foreground transition-colors duration-200 hover:border-foreground sm:w-12"
+              >
+                <Heart
+                  className="h-4 w-4"
+                  strokeWidth={1.25}
+                  fill={saved ? 'currentColor' : 'none'}
+                />
               </button>
             </div>
 

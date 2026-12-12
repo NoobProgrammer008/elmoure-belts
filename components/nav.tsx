@@ -1,11 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Search, Heart, User, Menu, X, ShoppingBag, Snowflake } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
 import { useCurrency } from '@/components/currency-context'
+import { useWishlist } from '@/components/wishlist-context'
+import { Price } from '@/components/price'
+import { products } from '@/lib/products'
 import { SUPPORTED_CURRENCIES, type CurrencyCode } from '@/lib/currency'
 import { isWinterChristmas } from '@/lib/theme-config'
 
@@ -19,9 +23,38 @@ const categories = [
 
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const pathname = usePathname()
   const { count } = useCart()
+  const { count: wishlistCount } = useWishlist()
   const { currency, setCurrency } = useCurrency()
+
+  useEffect(() => {
+    setSearchOpen(false)
+    setOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!searchOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSearchOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [searchOpen])
+
+  const searchResults = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return products.slice(0, 4)
+    return products.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.color.toLowerCase().includes(q) ||
+        p.materials.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q),
+    )
+  }, [query])
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
@@ -125,18 +158,29 @@ export function Nav() {
           </label>
           <button
             type="button"
-            aria-label="Search"
+            aria-label={searchOpen ? 'Close search' : 'Search'}
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((v) => !v)}
             className="text-foreground transition-opacity duration-200 hover:opacity-50"
           >
-            <Search className="h-[18px] w-[18px]" strokeWidth={1} />
+            {searchOpen ? (
+              <X className="h-[18px] w-[18px]" strokeWidth={1} />
+            ) : (
+              <Search className="h-[18px] w-[18px]" strokeWidth={1} />
+            )}
           </button>
-          <button
-            type="button"
-            aria-label="Wishlist"
-            className="hidden text-foreground transition-opacity duration-200 hover:opacity-50 sm:block"
+          <Link
+            href="/wishlist"
+            aria-label={`Wishlist, ${wishlistCount} item${wishlistCount === 1 ? '' : 's'}`}
+            className="relative hidden text-foreground transition-opacity duration-200 hover:opacity-50 sm:block"
           >
             <Heart className="h-[18px] w-[18px]" strokeWidth={1} />
-          </button>
+            {wishlistCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center bg-foreground px-1 text-[9px] font-medium tabular-nums text-background">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
           <Link
             href="/account"
             aria-label="Account"
@@ -180,6 +224,20 @@ export function Nav() {
                 </li>
               )
             })}
+            <li className="border-b border-border">
+              <Link
+                href="/wishlist"
+                className="flex items-center justify-between py-4 text-[12px] uppercase tracking-[0.18em] text-foreground/70"
+                onClick={() => setOpen(false)}
+              >
+                <span>Wishlist</span>
+                {wishlistCount > 0 && (
+                  <span className="text-[11px] tabular-nums text-foreground">
+                    ({wishlistCount})
+                  </span>
+                )}
+              </Link>
+            </li>
             <li className="flex items-center justify-between py-4">
               <span className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
                 Currency
@@ -198,6 +256,81 @@ export function Nav() {
               </select>
             </li>
           </ul>
+        </div>
+      )}
+      {/* Search overlay */}
+      {searchOpen && (
+        <div className="border-t border-border bg-background">
+          <div className="mx-auto max-w-[1600px] px-4 py-8 md:px-10">
+            <div className="flex items-center border-b border-foreground/40 focus-within:border-foreground">
+              <Search className="mr-3 h-4 w-4 text-muted-foreground" strokeWidth={1} />
+              <input
+                type="search"
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search belts, leather, colour..."
+                className="w-full bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="ml-3 text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            <div className="mt-8">
+              <p className="mb-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                {query.trim()
+                  ? `${searchResults.length} Result${searchResults.length === 1 ? '' : 's'}`
+                  : 'Featured Pieces'}
+              </p>
+
+              {searchResults.length === 0 ? (
+                <p className="py-6 text-sm text-muted-foreground">
+                  No pieces found matching &ldquo;{query}&rdquo;.
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-6">
+                  {searchResults.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/product/${p.slug}`}
+                      onClick={() => setSearchOpen(false)}
+                      className="group block"
+                    >
+                      <div className="relative aspect-[3/4] w-full overflow-hidden bg-secondary">
+                        <Image
+                          src={p.image || '/placeholder.svg'}
+                          alt={p.name}
+                          fill
+                          sizes="(max-width: 640px) 50vw, 25vw"
+                          className={`object-cover transition-transform duration-500 ${
+                            p.image === '/images/product-3.png'
+                              ? 'scale-[1.18] group-hover:scale-[1.24]'
+                              : 'group-hover:scale-105'
+                          }`}
+                        />
+                      </div>
+                      <div className="mt-3 flex items-baseline justify-between gap-2">
+                        <span className="text-[13px] text-foreground">{p.name}</span>
+                        <span className="text-[12px] tabular-nums text-muted-foreground">
+                          <Price amount={p.price} />
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                        {p.color}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </header>
