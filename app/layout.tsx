@@ -9,23 +9,15 @@ export const metadata: Metadata = {
   title: 'ELMOURE — Handcrafted Leather Belts',
   description:
     'Handcrafted leather belts made in Europe from full-grain and vegetable-tanned leather. Discover the ELMOURE collection.',
-  generator: 'v0.app',
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
       {
         url: '/icon.svg',
         type: 'image/svg+xml',
       },
     ],
-    apple: '/apple-icon.png',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
   },
 }
 

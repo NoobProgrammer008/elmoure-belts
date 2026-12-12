@@ -18,7 +18,11 @@ export function ProductCard({
           alt={product.name}
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className={`object-cover transition-transform duration-700 ease-out ${
+            product.image === '/images/product-3.png'
+              ? 'scale-[1.18] group-hover:scale-[1.24]'
+              : 'group-hover:scale-105'
+          }`}
         />
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">

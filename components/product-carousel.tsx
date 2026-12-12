@@ -78,7 +78,11 @@ export function ProductCarousel() {
                 alt={p.name}
                 fill
                 sizes="(max-width: 640px) 70vw, (max-width: 1024px) 42vw, 25vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className={`object-cover transition-transform duration-700 ease-out ${
+                  p.image === '/images/product-3.png'
+                    ? 'scale-[1.18] group-hover:scale-[1.24]'
+                    : 'group-hover:scale-105'
+                }`}
               />
             </div>
             <div className="mt-4 flex items-baseline justify-between gap-4">
