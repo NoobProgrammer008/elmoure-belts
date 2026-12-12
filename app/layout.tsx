@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { CartProvider } from '@/components/cart-context'
+import { CurrencyProvider } from '@/components/currency-context'
 import { WinterChristmasOverlay } from '@/components/winter-christmas-overlay'
 import './globals.css'
 
@@ -54,7 +55,9 @@ export default function RootLayout({
       </head>
       <body className="antialiased font-sans">
         <WinterChristmasOverlay />
-        <CartProvider>{children}</CartProvider>
+        <CurrencyProvider>
+          <CartProvider>{children}</CartProvider>
+        </CurrencyProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

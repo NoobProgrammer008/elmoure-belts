@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { formatPrice } from '@/lib/products'
+import { formatCurrencyAmount, type CurrencyCode } from '@/lib/currency'
 
 type AdminOrder = {
   id: string
@@ -285,7 +285,10 @@ export function AdminDashboard({
                       {o.shippingCity}, {o.shippingCountry}
                     </td>
                     <td className="py-4 pr-4 tabular-nums">
-                      {formatPrice(Math.round(o.grandTotalCents / 100))}
+                      {formatCurrencyAmount(
+                        Math.round(o.grandTotalCents / 100),
+                        (o.currency as CurrencyCode) || 'PKR',
+                      )}
                     </td>
                     <td className="py-4 pr-4">
                       <select

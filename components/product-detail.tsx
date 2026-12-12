@@ -5,8 +5,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Minus, Plus, Check } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
+import { Price } from '@/components/price'
 import { ProductCard } from '@/components/product-card'
-import { categoryMeta, formatPrice, type Product } from '@/lib/products'
+import { categoryMeta, type Product } from '@/lib/products'
 
 export function ProductDetail({
   product,
@@ -97,7 +98,7 @@ export function ProductDetail({
               {product.name}
             </h1>
             <p className="mt-4 text-lg tabular-nums text-foreground">
-              {formatPrice(product.price)}
+              <Price amount={product.price} />
             </p>
 
             <p className="mt-8 max-w-md text-sm leading-relaxed text-muted-foreground">

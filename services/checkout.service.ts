@@ -17,7 +17,12 @@ import {
   sendTransactionalEmail,
 } from '@/integrations/messaging/resend.adapter'
 import { findProductBySlug } from '@/repositories/product.repository'
-import { formatPrice } from '@/lib/products'
+import {
+  convertFromUsd,
+  DEFAULT_CURRENCY,
+  formatCurrencyAmount,
+  type CurrencyCode,
+} from '@/lib/currency'
 
 export type CheckoutLineInput = {
   slug: string
@@ -35,6 +40,7 @@ export type CheckoutRequestInput = {
   postalCode: string
   country: string
   gateway: SupportedGateway
+  currency?: CurrencyCode
   items: CheckoutLineInput[]
 }
 
@@ -73,13 +79,16 @@ export async function createCheckoutOrder(
 
   let subtotalCents = 0
 
+  const currency: CurrencyCode = input.currency ?? DEFAULT_CURRENCY
+
   for (const line of input.items) {
     const product = await findProductBySlug(line.slug)
     if (!product) {
       throw new Error(`Product not found: ${line.slug}`)
     }
     const qty = Math.max(1, Math.min(10, Math.floor(line.quantity)))
-    const unitPriceCents = product.price * 100
+    const unitPriceMajor = convertFromUsd(product.price, currency)
+    const unitPriceCents = unitPriceMajor * 100
     const totalPriceCents = unitPriceCents * qty
     subtotalCents += totalPriceCents
 
@@ -95,7 +104,6 @@ export async function createCheckoutOrder(
 
   const shippingCents = 0 // Complimentary shipping
   const grandTotalCents = subtotalCents + shippingCents
-  const currency = 'USD'
   const orderNumber = generateOrderNumber()
   const idempotencyKey = `chk_${orderNumber}_${crypto.randomUUID()}`
 
@@ -230,7 +238,10 @@ export async function createCheckoutOrder(
     html: buildOrderConfirmationEmail({
       orderNumber,
       firstName: input.firstName,
-      grandTotalFormatted: formatPrice(Math.round(grandTotalCents / 100)),
+      grandTotalFormatted: formatCurrencyAmount(
+        Math.round(grandTotalCents / 100),
+        currency,
+      ),
       paymentMethod: input.gateway,
     }),
   })

@@ -4,11 +4,12 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { products as catalog, formatPrice } from '@/lib/products'
+import { Price } from '@/components/price'
+import { products as catalog } from '@/lib/products'
 
 const products = catalog.slice(0, 5).map((p) => ({
   name: p.name,
-  price: formatPrice(p.price),
+  price: p.price,
   image: p.image,
   href: `/product/${p.slug}`,
 }))
@@ -85,7 +86,7 @@ export function ProductCarousel() {
                 {p.name}
               </h3>
               <p className="text-[13px] tabular-nums text-muted-foreground">
-                {p.price}
+                <Price amount={p.price} />
               </p>
             </div>
           </Link>

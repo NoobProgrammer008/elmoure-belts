@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { formatPrice, type Product } from '@/lib/products'
+import { Price } from '@/components/price'
+import { type Product } from '@/lib/products'
 
 export function ProductCard({
   product,
@@ -25,7 +26,7 @@ export function ProductCard({
           {product.name}
         </h3>
         <p className="text-[13px] tabular-nums text-muted-foreground">
-          {formatPrice(product.price)}
+          <Price amount={product.price} />
         </p>
       </div>
       <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">

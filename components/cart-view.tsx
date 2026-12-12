@@ -4,10 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Minus, Plus, X } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
-import { formatPrice } from '@/lib/products'
+import { useCurrency } from '@/components/currency-context'
 
 export function CartView() {
   const { items, subtotal, count, setQuantity, removeItem } = useCart()
+  const { format } = useCurrency()
 
   if (items.length === 0) {
     return (
@@ -108,7 +109,7 @@ export function CartView() {
                     </button>
                   </div>
                   <p className="text-sm tabular-nums text-foreground">
-                    {formatPrice(item.price * item.quantity)}
+                    {format(item.price * item.quantity)}
                   </p>
                 </div>
               </div>
@@ -126,7 +127,7 @@ export function CartView() {
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Subtotal</dt>
                 <dd className="tabular-nums text-foreground">
-                  {formatPrice(subtotal)}
+                  {format(subtotal)}
                 </dd>
               </div>
               <div className="flex justify-between">
@@ -136,7 +137,7 @@ export function CartView() {
               <div className="mt-3 flex justify-between border-t border-border pt-4 text-base">
                 <dt className="text-foreground">Total</dt>
                 <dd className="tabular-nums text-foreground">
-                  {formatPrice(subtotal)}
+                  {format(subtotal)}
                 </dd>
               </div>
             </dl>

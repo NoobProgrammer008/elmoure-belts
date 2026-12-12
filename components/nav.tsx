@@ -4,6 +4,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Search, Heart, User, Menu, X, ShoppingBag, Snowflake } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
+import { useCurrency } from '@/components/currency-context'
+import { SUPPORTED_CURRENCIES, type CurrencyCode } from '@/lib/currency'
 import { isWinterChristmas } from '@/lib/theme-config'
 
 const categories = [
@@ -17,6 +19,7 @@ const categories = [
 export function Nav() {
   const [open, setOpen] = useState(false)
   const { count } = useCart()
+  const { currency, setCurrency } = useCurrency()
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
@@ -93,8 +96,23 @@ export function Nav() {
           </Link>
         </div>
 
-        {/* Right: icons */}
-        <div className="flex flex-1 items-center justify-end gap-5 md:gap-6">
+        {/* Right: currency + icons */}
+        <div className="flex flex-1 items-center justify-end gap-4 md:gap-6">
+          <label className="hidden sm:flex items-center">
+            <span className="sr-only">Currency</span>
+            <select
+              aria-label="Select currency"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+              className="cursor-pointer bg-transparent text-[11px] uppercase tracking-[0.16em] text-foreground/80 transition-opacity hover:opacity-60 focus:outline-none"
+            >
+              {SUPPORTED_CURRENCIES.map((code) => (
+                <option key={code} value={code} className="bg-background text-foreground">
+                  {code}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             aria-label="Search"
@@ -146,6 +164,23 @@ export function Nav() {
                 </Link>
               </li>
             ))}
+            <li className="flex items-center justify-between py-4">
+              <span className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
+                Currency
+              </span>
+              <select
+                aria-label="Select currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="bg-transparent text-[12px] uppercase tracking-[0.18em] text-foreground focus:outline-none"
+              >
+                {SUPPORTED_CURRENCIES.map((code) => (
+                  <option key={code} value={code} className="bg-background text-foreground">
+                    {code}
+                  </option>
+                ))}
+              </select>
+            </li>
           </ul>
         </div>
       )}

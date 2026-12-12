@@ -12,6 +12,7 @@ const checkoutSchema = z.object({
   postalCode: z.string().min(1, 'Postal code is required'),
   country: z.string().min(1, 'Country is required'),
   gateway: z.enum(['cod', 'safepay', 'stripe', 'bank_transfer']).default('cod'),
+  currency: z.enum(['PKR', 'USD', 'EUR', 'GBP', 'AED']).default('PKR'),
   items: z
     .array(
       z.object({

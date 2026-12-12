@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { useCart } from '@/components/cart-context'
-import { formatPrice } from '@/lib/products'
+import { useCurrency } from '@/components/currency-context'
 
 function Field({
   label,
@@ -55,6 +55,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function CheckoutView() {
   const { items, subtotal, clear } = useCart()
+  const { currency, format } = useCurrency()
   const [done, setDone] = useState(false)
   const [orderNumber, setOrderNumber] = useState<string | null>(null)
   const [gateway, setGateway] = useState<'cod' | 'safepay' | 'stripe'>('cod')
@@ -129,6 +130,7 @@ export function CheckoutView() {
           postalCode: String(formData.get('postal-code') || ''),
           country: String(formData.get('country') || ''),
           gateway,
+          currency,
           items: items.map((i) => ({
             slug: i.slug,
             size: i.size,
@@ -255,7 +257,7 @@ export function CheckoutView() {
           >
             {submitting
               ? 'Processing...'
-              : `Place Order — ${formatPrice(subtotal)}`}
+              : `Place Order — ${format(subtotal)}`}
           </button>
         </form>
 
@@ -285,7 +287,7 @@ export function CheckoutView() {
                       Size {item.size} · Qty {item.quantity}
                     </span>
                     <span className="mt-auto text-[13px] tabular-nums text-foreground">
-                      {formatPrice(item.price * item.quantity)}
+                      {format(item.price * item.quantity)}
                     </span>
                   </div>
                 </li>
@@ -295,7 +297,7 @@ export function CheckoutView() {
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Subtotal</dt>
                 <dd className="tabular-nums text-foreground">
-                  {formatPrice(subtotal)}
+                  {format(subtotal)}
                 </dd>
               </div>
               <div className="flex justify-between">
@@ -305,7 +307,7 @@ export function CheckoutView() {
               <div className="mt-3 flex justify-between border-t border-border pt-4 text-base">
                 <dt className="text-foreground">Total</dt>
                 <dd className="tabular-nums text-foreground">
-                  {formatPrice(subtotal)}
+                  {format(subtotal)}
                 </dd>
               </div>
             </dl>
